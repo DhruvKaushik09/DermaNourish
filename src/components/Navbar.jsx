@@ -7,8 +7,8 @@ import './Navbar.css';
 
 const navItems = [
   { label: 'Home', href: '/' },
-  { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'Learn', href: '/#learn' },
+  { label: 'How It Works', href: 'howitworks' },
+  { label: 'Learn', href: '/learn' },
   { label: 'Contact', href: '/contact' },
 ];
 

@@ -6,8 +6,11 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
-
+import Contact from './pages/Contact';
+import HowItWorks from './pages/howitworks';
+import Learn from './pages/Learn';
 import './App.css';
+import Analysis from './pages/Analysis';
 
 function PlaceholderPage({ title }) {
   return (
@@ -38,19 +41,31 @@ function AppLayout() {
 
         <Route
           path="/contact"
-          element={<PlaceholderPage title="Contact Us" />}
+          element={<Contact/>}
         />
 
+        <Route
+          path="/howitworks"
+          element={<HowItWorks/>}
+        />
+
+        <Route
+          path="/learn"
+          element={<Learn/>}
+        />
+        
         <Route
           path="/privacy"
           element={<PlaceholderPage title="Your Privacy Matters" />}
         />
 
         <Route
-          path="*"
-          element={<PlaceholderPage title="Page Coming Soon" />}
+          path="/analysis"
+          element={<Analysis/>}
         />
+        
       </Routes>
+      
 
       <Footer />
     </>

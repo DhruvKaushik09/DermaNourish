@@ -15,13 +15,13 @@ const productLinks = [
   { label: 'Analyze My Skin', href: '/analysis' },
   { label: 'Analysis History', href: '/profile' },
   { label: 'My Routine', href: '/profile' },
-  { label: 'Learn', href: '/#learn' },
+  { label: 'Learn', href: '/learn' },
 ];
 
 const companyLinks = [
-  { label: 'About Us', href: '/#about' },
-  { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'Skin Education', href: '/#learn' },
+  { label: 'About Us', href: '/about' },
+  { label: 'How It Works', href: '/howitworks' },
+  { label: 'Skin Education', href: '/learn' },
   { label: 'Contact', href: '/contact' },
 ];
 

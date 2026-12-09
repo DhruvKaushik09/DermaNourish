@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap');
+
+.hiw {
+  --cream: #fdf4ec;
+  --blush: #fbe3dc;
+  --coral: #e8665d;
+  --forest: #0b3b36;
+  --muted: #5f5a58;
+  --line: #a9b98f;
+  --d: clamp(190px, 17vw, 240px); /* art circle diameter */
+  --gap: 40px;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+  padding: 110px clamp(24px, 6vw, 100px) 70px;
+  font-family: var(--sans);
+  background: linear-gradient(180deg, #fdf4ec 0%, #fcefe3 50%, #fbf5e8 100%); /* ends on the footer's cream so there is no seam */
+}
+.hiw *, .hiw *::before, .hiw *::after { box-sizing: border-box; }
+
+/* ---------- heading ---------- */
+.hiw-head { text-align: center; position: relative; z-index: 1; }
+.hiw-head h2 { margin: 0 0 18px; font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6vw, 76px); line-height: 1; color: var(--forest); }
+.hiw-head h2 span { color: #ea6a60; }
+.hiw-head p { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0; font-size: 19px; color: var(--muted); }
+.hiw-head p::before, .hiw-head p::after { content: ""; flex: 0 1 90px; height: 2px; background: var(--line); opacity: .8; }
+
+/* ---------- steps ---------- */
+.hiw-steps {
+  position: relative; z-index: 1;
+  list-style: none; margin: 72px auto 0; padding: 0; max-width: 1240px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap);
+}
+.hiw-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+.hiw-line {
+  position: absolute; z-index: 0;
+  top: calc(var(--d) / 2); left: 50%;
+  width: calc(100% + var(--gap)); height: 2px;
+  background: var(--line); transform-origin: left center;
+}
+
+.hiw-art {
+  position: relative; z-index: 1;
+  width: var(--d); height: var(--d); border-radius: 50%;
+  display: grid; place-items: center;
+  box-shadow: 0 22px 50px rgba(220, 130, 110, .16), inset 0 0 0 10px rgba(255, 255, 255, .35);
+}
+.hiw-art--pink  { background: radial-gradient(circle at 40% 30%, #fff1ea, #fbd9d3); }
+.hiw-art--green { background: radial-gradient(circle at 40% 30%, #f6f8ea, #dfe9cc); }
+.hiw-art svg { width: 70%; height: 70%; overflow: visible; }
+
+.hiw-num {
+  position: relative; z-index: 2; margin-top: -20px;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--coral); color: #fff; font-weight: 600; font-size: 20px;
+  box-shadow: 0 0 0 4px var(--cream), 0 8px 16px rgba(232, 102, 93, .3);
+}
+.hiw-step h3 {
+  margin: 12px 0 14px; padding: 12px 22px; min-height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(251, 213, 205, .5); border-radius: 22px;
+  font-size: 19px; font-weight: 600; line-height: 1.25; color: var(--forest);
+  max-width: 100%;
+}
+.hiw-step p { margin: 0; max-width: 17em; font-size: 16px; line-height: 1.55; color: var(--muted); }
+
+/* ---------- floating leaves (CSS only, very slow) ---------- */
+.hiw-leaf { position: absolute; z-index: 0; pointer-events: none; animation: hiw-float 10s ease-in-out infinite alternate; }
+.hiw-leaf--tl { top: -20px; left: -30px; width: 190px; color: #cfcdbd; rotate: -30deg; }
+.hiw-leaf--tr { top: 10px; right: -20px; width: 170px; color: #cfcdbd; rotate: 25deg; animation-delay: -4s; }
+.hiw-leaf--bl { bottom: 60px; left: 2%; width: 100px; color: #a9b98f; opacity: .85; rotate: 20deg; animation-delay: -2s; }
+.hiw-leaf--br { bottom: 70px; right: 2%; width: 92px; color: #a9b98f; opacity: .85; rotate: -20deg; animation-delay: -6s; }
+@keyframes hiw-float {
+  from { transform: translate(0, 0) rotate(-4deg); }
+  to   { transform: translate(10px, -20px) rotate(5deg); }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .hiw-steps { grid-template-columns: repeat(2, 1fr); row-gap: 64px; }
+  .hiw-line { display: none; }
+}
+@media (max-width: 560px) {
+  .hiw-steps { grid-template-columns: 1fr; }
+  .hiw-head p::before, .hiw-head p::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hiw-leaf { animation: none; }
+}
